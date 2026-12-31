@@ -1,5 +1,7 @@
 # DeskIconBox
 
+![DeskIconBox screenshot](docs/screenshot.png)
+
 DeskIconBox organizes files, folders, and shortcuts into translucent **boxes** on the Windows desktop. Built with Python and PySide6 (Qt 6).
 
 ## Features
@@ -9,6 +11,9 @@ DeskIconBox organizes files, folders, and shortcuts into translucent **boxes** o
 - Drop files, folders, and shortcuts from your desktop or the Public Desktop into a box to move them into that box. Removing an item from the box, or deleting the box, puts those items back on the desktop
 - Files, folders, and shortcuts dragged in from anywhere else are **linked only**; the originals stay where they are
 - Stored items are kept in %APPDATA%\DeskIconBox\items\<box_id>\. If a program recreates a stored shortcut on the desktop, DeskIconBox moves it back into the box
+- Drag an item out of a box onto the desktop to remove it from the box: stored items return to the desktop, and linked items are only removed from the box
+- Rename an item by right-clicking it and choosing **Rename**, or select it and press **F2**. This renames stored files while keeping their extension; for linked items, only the name shown in the box changes
+- Missing items are **repaired automatically** when DeskIconBox finds the file again, for example after a program update recreates a shortcut. It checks at startup and every minute; you can also right-click a missing item and choose **Find file…**
 - Native Windows icons, clear labels (white text with a dark outline, up to two lines); double-click/Enter opens an item, Delete removes it from the box
 - Drag items between boxes (moves them; hold **Ctrl** to copy)
 - Right-click: new box, rename, add files/folder, sort, color, transparency, icon and text size, delete
@@ -24,14 +29,14 @@ Requires Python 3.10+ (tested with 3.12) if you run from source.
 (or double-click install.bat)
 
 ## Run
-Double-click dist\DeskIconBox.exe, or run python main.py in this folder.
+Run python main.py in this folder, or double-click dist\DeskIconBox.exe after building it.
 Exit using the tray icon, or right-click a box → *Exit DeskIconBox*.
 
 ## Standalone .exe
 dist\DeskIconBox.exe is a single file that runs without Python installed. You can copy it anywhere.
 *Start with Windows* in the tray menu points to the exe file.
 
-To rebuild (e.g. after code changes): double-click build.bat. It installs PyInstaller, creates the icon,
+To build or rebuild (e.g. after code changes): double-click build.bat. It installs PyInstaller, creates the icon,
 builds dist\DeskIconBox.exe, and then runs a self-test.
 Self-test: dist\DeskIconBox.exe --selftest (exit code 0 = OK; the result is written to the log).
 
